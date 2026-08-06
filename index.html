@@ -1,107 +1,114 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Office Relax — 30 Min Daily Workout</title>
-  <meta name="description" content="30-minute daily workout for office workers — reset your body after 8 hours of sitting">
-  <meta name="theme-color" content="#0b0b12">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-  <div id="app">
-    <!-- HEADER -->
-    <header class="header">
-      <h1>🪨 Office Relax</h1>
-      <p class="subtitle">30 min a day — Reset your body after 8h of sitting</p>
-    </header>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Office Relax — 30 min daily workout</title>
+    <meta
+      name="description"
+      content="30-minute daily workout for office workers — reset your body after 8 hours of sitting"
+    />
+    <meta name="theme-color" content="oklch(13% 0.006 75)" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- HEADER -->
+      <header class="header">
+        <h1>Office Relax</h1>
+        <p class="subtitle">
+          30 min a day &mdash; reset your body after 8 hours of sitting
+        </p>
+      </header>
 
-    <!-- DAY SELECTOR -->
-    <nav class="day-selector" id="day-tabs">
-      <button class="day-btn active" data-day="monday">
-        <span class="day-icon">💪</span> Mon
-      </button>
-      <button class="day-btn" data-day="tuesday">
-        <span class="day-icon">🔥</span> Tue
-      </button>
-      <button class="day-btn" data-day="wednesday">
-        <span class="day-icon">⚡</span> Wed
-      </button>
-      <button class="day-btn" data-day="thursday">
-        <span class="day-icon">🔄</span> Thu
-      </button>
-      <button class="day-btn" data-day="friday">
-        <span class="day-icon">🎯</span> Fri
-      </button>
-      <button class="day-btn" data-day="saturday">
-        <span class="day-icon">🌟</span> Sat
-      </button>
-      <button class="day-btn" data-day="sunday">
-        <span class="day-icon">🧘</span> Sun
-      </button>
-    </nav>
+      <!-- DAY SELECTOR -->
+      <nav class="day-selector" id="day-tabs">
+        <button class="day-btn active" data-day="monday">Mon</button>
+        <button class="day-btn" data-day="tuesday">Tue</button>
+        <button class="day-btn" data-day="wednesday">Wed</button>
+        <button class="day-btn" data-day="thursday">Thu</button>
+        <button class="day-btn" data-day="friday">Fri</button>
+        <button class="day-btn" data-day="saturday">Sat</button>
+        <button class="day-btn" data-day="sunday">Sun</button>
+      </nav>
 
-    <button class="btn-start" id="start-workout">▶ Start 30-Min Workout</button>
+      <button class="btn-start" id="start-workout">Start workout</button>
 
-    <!-- MAIN CONTENT -->
-    <main>
-      <!-- SCHEDULE VIEW -->
-      <section id="schedule-view">
-        <div class="phase-list" id="phase-list"></div>
-        <div class="bonus-note" id="bonus-note"></div>
-      </section>
+      <!-- MAIN CONTENT -->
+      <main>
+        <!-- SCHEDULE VIEW -->
+        <section id="schedule-view">
+          <div class="phase-list" id="phase-list"></div>
+          <div class="bonus-note" id="bonus-note"></div>
+        </section>
 
-      <!-- WORKOUT VIEW -->
-      <section id="workout-view" class="hidden">
-        <div class="phase-banner" id="phase-banner"></div>
+        <!-- WORKOUT VIEW -->
+        <section id="workout-view" class="hidden">
+          <div class="phase-banner" id="phase-banner"></div>
 
-        <div class="progress-bar-wrap">
-          <div class="progress-bar-fill" id="progress-bar" style="width:0%"></div>
-        </div>
+          <div class="progress-bar-wrap">
+            <div
+              class="progress-bar-fill"
+              id="progress-bar"
+              style="width: 0%"
+            ></div>
+          </div>
 
-        <div class="exercise-card">
-          <div class="ex-header">
-            <div>
-              <span class="ex-index" id="ex-index"></span>
-              <h2 class="ex-title" id="ex-name"></h2>
-              <span class="ex-target" id="ex-target"></span>
+          <div class="exercise-card">
+            <div class="ex-header">
+              <div>
+                <div class="ex-index" id="ex-index"></div>
+                <h2 class="ex-title" id="ex-name"></h2>
+                <span class="ex-target" id="ex-target"></span>
+              </div>
+            </div>
+
+            <div class="ex-reps" id="ex-reps"></div>
+
+            <ol class="ex-instructions" id="ex-instructions"></ol>
+          </div>
+
+          <div class="timer-section">
+            <div class="timer-clock" id="timer-clock">00:00</div>
+            <div class="timer-bar-wrap">
+              <div
+                class="timer-bar-fill"
+                id="timer-bar"
+                style="width: 100%"
+              ></div>
             </div>
           </div>
 
-          <div class="ex-reps" id="ex-reps"></div>
-
-          <ol class="ex-instructions" id="ex-instructions"></ol>
-        </div>
-
-        <div class="timer-section">
-          <div class="timer-clock" id="timer-clock">00:00</div>
-          <div class="timer-bar-wrap">
-            <div class="timer-bar-fill" id="timer-bar" style="width:100%"></div>
+          <div class="workout-controls">
+            <button class="btn-pause" id="btn-pause">Pause</button>
+            <button class="btn-skip" id="btn-skip">Skip</button>
           </div>
-        </div>
 
-        <div class="workout-controls">
-          <button class="btn-pause" id="btn-pause">⏸ Pause</button>
-          <button class="btn-skip" id="btn-skip">⏭ Skip</button>
-        </div>
+          <div class="shortcut-hint">
+            <kbd>Space</kbd> Pause &middot; <kbd>&rarr;</kbd> Skip
+          </div>
+        </section>
 
-        <div class="shortcut-hint">
-          Shortcuts: <kbd>Space</kbd> Pause · <kbd>→</kbd> Skip
-        </div>
-      </section>
+        <!-- COMPLETE VIEW -->
+        <section id="complete-view" class="hidden">
+          <div class="complete-icon">&#10003;</div>
+          <div id="complete-msg"></div>
+          <button class="btn-back" id="btn-back-schedule">
+            Back to schedule
+          </button>
+        </section>
+      </main>
+    </div>
 
-      <!-- COMPLETE VIEW -->
-      <section id="complete-view" class="hidden">
-        <div class="complete-icon">🎉</div>
-        <div id="complete-msg"></div>
-        <button class="btn-back" id="btn-back-schedule">← Back to Schedule</button>
-      </section>
-    </main>
-  </div>
-
-  <script src="app.js"></script>
-</body>
+    <script src="app.js"></script>
+  </body>
 </html>
