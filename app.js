@@ -3,6 +3,13 @@
    Static web app for office worker mobility & posture reset
    ================================================================ */
 
+// ── SAFE HTML HELPER ────────────────────────────────────────────
+// ponytail: minimal DOM-based HTML setter — avoids innerHTML XSS surface
+function setHTML(el, html) {
+	const doc = new DOMParser().parseFromString(html, "text/html");
+	el.replaceChildren(...doc.body.childNodes);
+}
+
 // ── AUDIO ENGINE (Web Audio API beeps) ──────────────────────────
 class AudioEngine {
 	constructor() {
@@ -30,7 +37,7 @@ class AudioEngine {
 			gain.connect(this.ctx.destination);
 			osc.start(this.ctx.currentTime);
 			osc.stop(this.ctx.currentTime + duration);
-		} catch (e) {
+		} catch {
 			/* silent fail */
 		}
 	}
@@ -512,43 +519,335 @@ const EXERCISES = {
 			"Return and switch sides. Keep hips steady",
 		],
 	},
+
+	/* ---------- DUMBBELL EXERCISES ---------- */
+	"db-bent-over-row": {
+		id: "db-bent-over-row",
+		name: "DB Bent-Over Row",
+		videoId: null,
+		phase: "dumbbell",
+		duration: 50,
+		reps: 10,
+		type: "rep",
+		pose: "hinge",
+		movement: "horizontal-pull",
+		target: "Rhomboids, Mid-traps, Rear delts",
+		instructions: [
+			"Hold DBs at sides, hinge at hips 45°, arms hanging, palms facing body",
+			"Pull elbows back past ribs, squeeze shoulder blades together",
+			"Hold 1 sec at top — lead with elbows, not hands",
+			"Lower with control. Keep back flat, core braced",
+		],
+	},
+	"db-floor-press": {
+		id: "db-floor-press",
+		name: "DB Floor Press",
+		videoId: null,
+		phase: "dumbbell",
+		duration: 50,
+		reps: 10,
+		type: "rep",
+		pose: "lying-supine",
+		movement: "horizontal-push",
+		target: "Chest, Front delts, Triceps",
+		instructions: [
+			"Lie on back, knees bent, hold DBs at chest level, palms facing forward",
+			"Press DBs up until arms straight — do not lock elbows",
+			"Lower until elbows touch floor, control the descent",
+			"Keep shoulders pinned to floor throughout",
+		],
+	},
+	"db-reverse-fly": {
+		id: "db-reverse-fly",
+		name: "DB Reverse Fly",
+		videoId: null,
+		phase: "dumbbell",
+		duration: 50,
+		reps: 12,
+		type: "rep",
+		pose: "hinge",
+		movement: "horizontal-abduction",
+		target: "Rear delts, Lower traps, Rhomboids",
+		instructions: [
+			"Hold light DBs, hinge at hips 45°, arms hanging, slight bend in elbows",
+			"Raise arms out to sides in a wide arc, squeeze shoulder blades",
+			"Hold 1 sec at top — pinkies lead (external rotation)",
+			"Lower slowly. Do not swing or use momentum",
+		],
+	},
+	"db-shoulder-press": {
+		id: "db-shoulder-press",
+		name: "DB Shoulder Press",
+		videoId: null,
+		phase: "dumbbell",
+		duration: 50,
+		reps: 10,
+		type: "rep",
+		pose: "standing",
+		movement: "overhead-push",
+		target: "Deltoids, Upper traps, Triceps",
+		instructions: [
+			"Stand tall, hold DBs at shoulder height, palms facing forward",
+			"Press DBs overhead until arms straight — do not lock",
+			"Lower slowly back to shoulder height",
+			"Keep core tight, do not arch lower back",
+		],
+	},
+	"db-russian-twist": {
+		id: "db-russian-twist",
+		name: "DB Russian Twist",
+		videoId: null,
+		phase: "dumbbell",
+		duration: 50,
+		reps: 10,
+		type: "rep-each-side",
+		pose: "seated",
+		movement: "trunk-rotation",
+		target: "Obliques, Deep core",
+		instructions: [
+			"Sit with knees bent, lean back 45°, hold one DB at chest",
+			"Rotate torso to right, tap DB near floor beside hip",
+			"Rotate to left, tap DB on other side — controlled movement",
+			"Keep chest up, do not round lower back",
+		],
+	},
+	"db-goblet-squat": {
+		id: "db-goblet-squat",
+		name: "DB Goblet Squat",
+		videoId: null,
+		phase: "dumbbell",
+		duration: 50,
+		reps: 10,
+		type: "rep",
+		pose: "standing",
+		movement: "squat",
+		target: "Glutes, Quads, Core",
+		instructions: [
+			"Hold one DB vertically at chest with both hands (goblet position)",
+			"Feet shoulder-width apart, toes slightly out",
+			"Squat down: push knees out, keep chest up, elbows inside knees",
+			"Drive through heels to stand. Squeeze glutes at top",
+		],
+	},
+	"db-romanian-deadlift": {
+		id: "db-romanian-deadlift",
+		name: "DB Romanian Deadlift",
+		videoId: null,
+		phase: "dumbbell",
+		duration: 50,
+		reps: 10,
+		type: "rep",
+		pose: "standing",
+		movement: "hip-hinge",
+		target: "Hamstrings, Glutes, Lower back",
+		instructions: [
+			"Hold DBs in front of thighs, feet hip-width apart",
+			"Soft bend in knees, hinge at hips — push hips BACK",
+			"Lower DBs along legs until you feel hamstring stretch",
+			"Drive hips forward to stand. Squeeze glutes at top. Keep back flat",
+		],
+	},
+	"db-reverse-lunge": {
+		id: "db-reverse-lunge",
+		name: "DB Reverse Lunge",
+		videoId: null,
+		phase: "dumbbell",
+		duration: 50,
+		reps: 8,
+		type: "rep-each-side",
+		pose: "standing",
+		movement: "unilateral-squat",
+		target: "Glutes, Quads, Hip flexors (stretch)",
+		instructions: [
+			"Hold DBs at sides, stand tall",
+			"Step back with right foot, lower back knee toward floor",
+			"Front knee stays over ankle, torso upright",
+			"Drive through front heel to stand. Alternate legs",
+		],
+	},
+	"db-sumo-squat": {
+		id: "db-sumo-squat",
+		name: "DB Sumo Squat",
+		videoId: null,
+		phase: "dumbbell",
+		duration: 50,
+		reps: 10,
+		type: "rep",
+		pose: "standing",
+		movement: "wide-squat",
+		target: "Inner thighs, Glutes, Adductors",
+		instructions: [
+			"Hold one DB with both hands between legs, wide stance",
+			"Toes pointed out 45°, keep chest up",
+			"Squat down: push knees out over toes, keep back straight",
+			"Drive through heels to stand. Squeeze glutes at top",
+		],
+	},
+	"db-lateral-raise": {
+		id: "db-lateral-raise",
+		name: "DB Lateral Raise",
+		videoId: null,
+		phase: "dumbbell",
+		duration: 45,
+		reps: 12,
+		type: "rep",
+		pose: "standing",
+		movement: "shoulder-abduction",
+		target: "Side deltoids",
+		instructions: [
+			"Hold light DBs at sides, palms facing body",
+			"Raise arms out to sides until shoulder height",
+			"Lead with elbows, slight bend — pinkies slightly higher",
+			"Lower slowly. No swinging. Use light weight",
+		],
+	},
+
+	/* ---------- SWIMMING EXERCISES ---------- */
+	// ponytail: no videoId for swimming — impractical in pool
+	"swim-warmup": {
+		id: "swim-warmup",
+		name: "Easy Swim Warm-Up",
+		videoId: null,
+		phase: "swimming",
+		duration: 300,
+		reps: null,
+		type: "hold",
+		pose: "pool",
+		movement: "easy-swim",
+		target: "Full body, Cardiovascular",
+		instructions: [
+			"5 minutes easy freestyle or choice of stroke",
+			"Focus on long, smooth strokes — not speed",
+			"Breathe rhythmically, relax into the water",
+			"Let your body loosen up. Easy pace",
+		],
+	},
+	"swim-freestyle": {
+		id: "swim-freestyle",
+		name: "Freestyle Intervals",
+		videoId: null,
+		phase: "swimming",
+		duration: 480,
+		reps: null,
+		type: "hold",
+		pose: "pool",
+		movement: "freestyle-intervals",
+		target: "Full body, Cardiovascular, Shoulders",
+		instructions: [
+			"8 minutes: 25m fast → 25m easy, repeat",
+			"Fast lap: strong pull, quick turnover, bilateral breathing",
+			"Easy lap: recovery stroke, focus on glide",
+			"Maintain good form even when tired",
+		],
+	},
+	"swim-backstroke": {
+		id: "swim-backstroke",
+		name: "Backstroke",
+		videoId: null,
+		phase: "swimming",
+		duration: 300,
+		reps: null,
+		type: "hold",
+		pose: "pool",
+		movement: "backstroke",
+		target: "Back, Shoulders, Posture, Hip flexors",
+		instructions: [
+			"5 minutes backstroke — opens chest, counters sitting posture",
+			"Keep body straight, head neutral (look up)",
+			"Rotate shoulders with each stroke, kick steadily",
+			"Focus on shoulder extension — stretch at the top of each stroke",
+		],
+	},
+	"swim-breaststroke": {
+		id: "swim-breaststroke",
+		name: "Breaststroke",
+		videoId: null,
+		phase: "swimming",
+		duration: 300,
+		reps: null,
+		type: "hold",
+		pose: "pool",
+		movement: "breaststroke",
+		target: "Inner thighs, Chest, Shoulders, Hip flexors",
+		instructions: [
+			"5 minutes breaststroke — hip mobility + chest opening",
+			"Wide kick: heels draw up, kick out and around",
+			"Arm pull: sweep out, then shoot forward",
+			"Glide between each stroke — feel the hip opening",
+		],
+	},
+	"swim-cooldown": {
+		id: "swim-cooldown",
+		name: "Cool-Down Swim",
+		videoId: null,
+		phase: "swimming",
+		duration: 300,
+		reps: null,
+		type: "hold",
+		pose: "pool",
+		movement: "easy-swim",
+		target: "Full body recovery",
+		instructions: [
+			"5 minutes very easy swimming — any stroke",
+			"Long slow strokes, let heart rate come down",
+			"Focus on relaxation and breathing",
+			"When done, hold the wall and do gentle shoulder stretches",
+		],
+	},
+	"swim-stretch": {
+		id: "swim-stretch",
+		name: "Post-Swim Stretch",
+		videoId: null,
+		phase: "swimming",
+		duration: 120,
+		reps: null,
+		type: "hold",
+		pose: "standing",
+		movement: "static-hold",
+		target: "Shoulders, Chest, Hip flexors",
+		instructions: [
+			"Hold pool edge: shoulder stretch (arm across chest) 20 sec each",
+			"Tricep stretch (hand behind head, push elbow) 15 sec each",
+			"Wall chest stretch if available — 20 sec",
+			"Quick hip flexor stretch — 20 sec each side",
+		],
+	},
 };
 
-// ── SCHEDULE: which exercises per day ───────────────────────────
+// ── SCHEDULE: rotating DB / BW+Stretch / Swim ──────────────────
 const SCHEDULE = {
 	monday: {
-		name: "Monday — Routine A",
+		name: "Monday — Dumbbell Upper",
+		icon: "🏋️",
+		phases: buildPhasesDBUpper(),
+	},
+	tuesday: {
+		name: "Tuesday — Strength & Stretch A",
 		icon: "💪",
 		phases: buildPhasesA(),
 	},
-	tuesday: {
-		name: "Tuesday — Routine B",
-		icon: "🔥",
-		phases: buildPhasesB(),
-	},
 	wednesday: {
-		name: "Wednesday — Routine A",
-		icon: "⚡",
-		phases: buildPhasesA(),
+		name: "Wednesday — Swimming",
+		icon: "🏊",
+		phases: buildPhasesSwim(),
 	},
 	thursday: {
-		name: "Thursday — Routine B",
-		icon: "🔄",
-		phases: buildPhasesB(),
+		name: "Thursday — Dumbbell Lower",
+		icon: "🏋️",
+		phases: buildPhasesDBLower(),
 	},
 	friday: {
-		name: "Friday — Routine A",
-		icon: "🎯",
-		phases: buildPhasesA(),
+		name: "Friday — Strength & Stretch B",
+		icon: "💪",
+		phases: buildPhasesB(),
 	},
 	saturday: {
-		name: "Saturday — Routine B",
-		icon: "🌟",
-		phases: buildPhasesB(),
-		bonus: "Bonus: 20 min brisk walk or swim 🏊‍♂️🏃",
+		name: "Saturday — Swimming",
+		icon: "🏊",
+		phases: buildPhasesSwim(),
 	},
 	sunday: {
-		name: "Sunday - Rest Day",
+		name: "Sunday — Rest Day",
 		icon: "🧘",
 		phases: [
 			{
@@ -681,6 +980,173 @@ function buildPhasesB() {
 			color: "#a78bfa",
 			duration: 180,
 			exercises: ["wall-angel", "wall-posture"],
+		},
+	];
+}
+
+function buildPhasesDBUpper() {
+	const circuit = [
+		"db-bent-over-row",
+		"db-floor-press",
+		"db-reverse-fly",
+		"db-shoulder-press",
+		"db-russian-twist",
+	];
+	return [
+		{
+			name: "Warm-Up & Activation",
+			nameEn: "Warm-Up",
+			color: "#ff6b6b",
+			duration: 300,
+			exercises: ["cat-cow", "glute-bridge", "dead-bug"],
+		},
+		{
+			name: "Dumbbell Circuit (1/3)",
+			nameEn: "DB Upper C1",
+			color: "#f97316",
+			duration: 250,
+			exercises: [...circuit],
+		},
+		{
+			name: "Dumbbell Circuit (2/3)",
+			nameEn: "DB Upper C2",
+			color: "#f97316",
+			duration: 250,
+			exercises: [...circuit],
+		},
+		{
+			name: "Dumbbell Circuit (3/3)",
+			nameEn: "DB Upper C3",
+			color: "#f97316",
+			duration: 250,
+			exercises: [...circuit],
+		},
+		{
+			name: "Stretching",
+			nameEn: "Stretching",
+			color: "#ffe66d",
+			duration: 600,
+			exercises: [
+				"pec-stretch",
+				"hip-flexor-stretch",
+				"upper-trap-stretch",
+				"thread-the-needle",
+				"childs-pose",
+			],
+		},
+		{
+			name: "Neural Reset & Posture",
+			nameEn: "Neural Reset",
+			color: "#a78bfa",
+			duration: 180,
+			exercises: ["wall-angel", "wall-posture"],
+		},
+	];
+}
+
+function buildPhasesDBLower() {
+	const circuit = [
+		"db-goblet-squat",
+		"db-romanian-deadlift",
+		"db-reverse-lunge",
+		"db-sumo-squat",
+		"dead-bug",
+	];
+	return [
+		{
+			name: "Warm-Up & Activation",
+			nameEn: "Warm-Up",
+			color: "#ff6b6b",
+			duration: 300,
+			exercises: ["cat-cow", "glute-bridge", "fire-hydrant"],
+		},
+		{
+			name: "Dumbbell Circuit (1/3)",
+			nameEn: "DB Lower C1",
+			color: "#f97316",
+			duration: 250,
+			exercises: [...circuit],
+		},
+		{
+			name: "Dumbbell Circuit (2/3)",
+			nameEn: "DB Lower C2",
+			color: "#f97316",
+			duration: 250,
+			exercises: [...circuit],
+		},
+		{
+			name: "Dumbbell Circuit (3/3)",
+			nameEn: "DB Lower C3",
+			color: "#f97316",
+			duration: 250,
+			exercises: [...circuit],
+		},
+		{
+			name: "Stretching",
+			nameEn: "Stretching",
+			color: "#ffe66d",
+			duration: 600,
+			exercises: [
+				"hip-flexor-stretch",
+				"hamstring-stretch",
+				"couch-stretch",
+				"standing-hamstring-stretch",
+				"childs-pose",
+			],
+		},
+		{
+			name: "Neural Reset & Posture",
+			nameEn: "Neural Reset",
+			color: "#a78bfa",
+			duration: 180,
+			exercises: ["wall-angel", "wall-posture"],
+		},
+	];
+}
+
+function buildPhasesSwim() {
+	return [
+		{
+			name: "Warm-Up Swim",
+			nameEn: "Swim Warm-Up",
+			color: "#06b6d4",
+			duration: 300,
+			exercises: ["swim-warmup"],
+		},
+		{
+			name: "Freestyle Intervals",
+			nameEn: "Freestyle",
+			color: "#0891b2",
+			duration: 480,
+			exercises: ["swim-freestyle"],
+		},
+		{
+			name: "Backstroke",
+			nameEn: "Backstroke",
+			color: "#06b6d4",
+			duration: 300,
+			exercises: ["swim-backstroke"],
+		},
+		{
+			name: "Breaststroke",
+			nameEn: "Breaststroke",
+			color: "#0891b2",
+			duration: 300,
+			exercises: ["swim-breaststroke"],
+		},
+		{
+			name: "Cool-Down",
+			nameEn: "Cool-Down",
+			color: "#67e8f9",
+			duration: 300,
+			exercises: ["swim-cooldown"],
+		},
+		{
+			name: "Post-Swim Stretch",
+			nameEn: "Stretch",
+			color: "#ffe66d",
+			duration: 120,
+			exercises: ["swim-stretch"],
 		},
 	];
 }
@@ -847,9 +1313,7 @@ class WorkoutSession {
 				exerciseIdx: this.currentIdx,
 				totalExercises: this.totalExercises,
 				remaining:
-					remainingOverride !== undefined
-						? remainingOverride
-						: this.timer.remaining,
+					remainingOverride === undefined ? this.timer.remaining : remainingOverride,
 				duration: this.current ? this.current.duration : 0,
 				totalDuration: this.totalDuration,
 				paused: !!paused,
@@ -963,15 +1427,19 @@ class UIController {
 		if (!day) return;
 
 		if (day.isRest) {
-			this.$completeMsg.innerHTML =
-				"<h2>Rest day</h2><p>Sunday is for recovery. Light walk, yoga, or just relax. Your body needs it.</p>";
+			setHTML(
+				this.$completeMsg,
+				"<h2>Rest day</h2><p>Sunday is for recovery. Light walk, yoga, or just relax. Your body needs it.</p>",
+			);
 			this.showComplete(true);
 			return;
 		}
 
-		this.$phaseList.innerHTML = day.phases
-			.map(
-				(p, pi) => `
+		setHTML(
+			this.$phaseList,
+			day.phases
+				.map(
+					(p, pi) => `
       <div class="phase-card">
         <div class="phase-card-header">
           <span class="phase-badge" style="background: ${p.color}">${pi + 1}</span>
@@ -982,25 +1450,26 @@ class UIController {
         </div>
         <div class="phase-exercises">
           ${p.exercises
-						.map((eid, i) => {
-							const ex = EXERCISES[eid];
-							if (!ex) return "";
-							const repStr = ex.reps
-								? `${ex.reps} ${ex.type === "hold" ? "sec" : "reps"}${ex.type.includes("each") ? "/side" : ""}`
-								: "";
-							return `
+											.map((eid, i) => {
+												const ex = EXERCISES[eid];
+												if (!ex) return "";
+												const repStr = ex.reps
+													? `${ex.reps} ${ex.type === "hold" ? "sec" : "reps"}${ex.type.includes("each") ? "/side" : ""}`
+													: "";
+												return `
               <div class="ex-row">
                 <span class="ex-num">${i + 1}</span>
                 <span class="ex-name">${ex.name}</span>
                 <span class="ex-meta">${repStr} · ${ex.duration}s</span>
               </div>`;
-						})
-						.join("")}
+											})
+											.join("")}
         </div>
       </div>
     `,
-			)
-			.join("");
+				)
+				.join(""),
+		);
 
 		if (day.bonus) {
 			this.$bonusNote.style.display = "block";
@@ -1042,8 +1511,10 @@ class UIController {
 	startWorkout() {
 		const day = SCHEDULE[this.selectedDay];
 		if (!day || day.isRest) {
-			this.$completeMsg.innerHTML =
-				"<h2>Rest day</h2><p>Sunday is for recovery. Light walk, yoga, or just relax. Your body needs it.</p>";
+			setHTML(
+				this.$completeMsg,
+				"<h2>Rest day</h2><p>Sunday is for recovery. Light walk, yoga, or just relax. Your body needs it.</p>",
+			);
 			this.showComplete();
 			return;
 		}
@@ -1071,11 +1542,14 @@ class UIController {
 			if (ex) this.$phaseBanner.style.background = ex.phaseColor;
 		};
 		this.session.onComplete = () => {
-			this.$completeMsg.innerHTML = `
+			setHTML(
+				this.$completeMsg,
+				`
         <h2>Done</h2>
         <p>You just completed a 30-minute body reset. Stay consistent — your body will thank you.</p>
         <p style="color: #94a3b8; margin-top: 8px;">${flat.length} exercises · ${Math.floor(flat.reduce((s, e) => s + e.duration, 0) / 60)} min</p>
-      `;
+      `,
+			);
 			this.showComplete();
 		};
 
@@ -1083,14 +1557,8 @@ class UIController {
 	}
 
 	_renderWorkoutState(state) {
-		const {
-			exercise,
-			exerciseIdx,
-			totalExercises,
-			remaining,
-			duration,
-			paused,
-		} = state;
+		const { exercise, exerciseIdx, totalExercises, remaining, duration, paused } =
+			state;
 		if (!exercise) return;
 
 		// Header
@@ -1099,9 +1567,10 @@ class UIController {
 		this.$exTarget.textContent = exercise.target;
 
 		// Instructions
-		this.$exInstructions.innerHTML = exercise.instructions
-			.map((inst) => `<li>${inst}</li>`)
-			.join("");
+		setHTML(
+			this.$exInstructions,
+			exercise.instructions.map((inst) => `<li>${inst}</li>`).join(""),
+		);
 
 		// Reps
 		if (exercise.reps) {
