@@ -822,14 +822,14 @@ const SCHEDULE = {
 		phases: buildPhasesDBUpper(),
 	},
 	tuesday: {
-		name: "Tuesday — Strength & Stretch A",
-		icon: "💪",
-		phases: buildPhasesA(),
-	},
-	wednesday: {
-		name: "Wednesday — Swimming",
+		name: "Tuesday — Swimming",
 		icon: "🏊",
 		phases: buildPhasesSwim(),
+	},
+	wednesday: {
+		name: "Wednesday — Deep Stretch & Mobility",
+		icon: "🧘",
+		phases: buildPhasesStretch(),
 	},
 	thursday: {
 		name: "Thursday — Dumbbell Lower",
@@ -837,14 +837,14 @@ const SCHEDULE = {
 		phases: buildPhasesDBLower(),
 	},
 	friday: {
-		name: "Friday — Strength & Stretch B",
-		icon: "💪",
-		phases: buildPhasesB(),
-	},
-	saturday: {
-		name: "Saturday — Swimming",
+		name: "Friday — Swimming",
 		icon: "🏊",
 		phases: buildPhasesSwim(),
+	},
+	saturday: {
+		name: "Saturday — Deep Stretch & Mobility",
+		icon: "🧘",
+		phases: buildPhasesStretch(),
 	},
 	sunday: {
 		name: "Sunday — Rest Day",
@@ -862,127 +862,6 @@ const SCHEDULE = {
 	},
 };
 
-function buildPhasesA() {
-	const s = [
-		"single-leg-bridge",
-		"clamshell",
-		"prone-y",
-		"chin-tuck",
-		"bird-dog",
-	];
-	return [
-		{
-			name: "Warm-Up & Activation",
-			nameEn: "Warm-Up",
-			color: "#ff6b6b",
-			duration: 300,
-			exercises: ["cat-cow", "glute-bridge", "dead-bug"],
-		},
-		{
-			name: "Strengthening (Circuit 1/3)",
-			nameEn: "Strength C1",
-			color: "#4ecdc4",
-			duration: 240,
-			exercises: [...s],
-		},
-		{
-			name: "Strengthening (Circuit 2/3)",
-			nameEn: "Strength C2",
-			color: "#4ecdc4",
-			duration: 240,
-			exercises: [...s],
-		},
-		{
-			name: "Strengthening (Circuit 3/3)",
-			nameEn: "Strength C3",
-			color: "#4ecdc4",
-			duration: 240,
-			exercises: [...s],
-		},
-		{
-			name: "Stretching",
-			nameEn: "Stretching",
-			color: "#ffe66d",
-			duration: 600,
-			exercises: [
-				"hip-flexor-stretch",
-				"hamstring-stretch",
-				"pec-stretch",
-				"upper-trap-stretch",
-				"downward-dog",
-				"childs-pose",
-			],
-		},
-		{
-			name: "Neural Reset & Posture",
-			nameEn: "Neural Reset",
-			color: "#a78bfa",
-			duration: 180,
-			exercises: ["wall-angel", "wall-posture"],
-		},
-	];
-}
-
-function buildPhasesB() {
-	const s = [
-		"donkey-kick",
-		"side-lying-leg-lift",
-		"t-raise",
-		"chin-tuck",
-		"plank-shoulder-tap",
-	];
-	return [
-		{
-			name: "Warm-Up & Activation",
-			nameEn: "Warm-Up",
-			color: "#ff6b6b",
-			duration: 300,
-			exercises: ["fire-hydrant", "cat-cow", "glute-bridge-march"],
-		},
-		{
-			name: "Strengthening (Circuit 1/3)",
-			nameEn: "Strength C1",
-			color: "#4ecdc4",
-			duration: 240,
-			exercises: [...s],
-		},
-		{
-			name: "Strengthening (Circuit 2/3)",
-			nameEn: "Strength C2",
-			color: "#4ecdc4",
-			duration: 240,
-			exercises: [...s],
-		},
-		{
-			name: "Strengthening (Circuit 3/3)",
-			nameEn: "Strength C3",
-			color: "#4ecdc4",
-			duration: 240,
-			exercises: [...s],
-		},
-		{
-			name: "Stretching",
-			nameEn: "Stretching",
-			color: "#ffe66d",
-			duration: 600,
-			exercises: [
-				"couch-stretch",
-				"standing-hamstring-stretch",
-				"pec-stretch",
-				"upper-trap-stretch",
-				"thread-the-needle",
-				"childs-pose",
-			],
-		},
-		{
-			name: "Neural Reset & Posture",
-			nameEn: "Neural Reset",
-			color: "#a78bfa",
-			duration: 180,
-			exercises: ["wall-angel", "wall-posture"],
-		},
-	];
-}
 
 function buildPhasesDBUpper() {
 	const circuit = [
@@ -1091,6 +970,55 @@ function buildPhasesDBLower() {
 				"hamstring-stretch",
 				"couch-stretch",
 				"standing-hamstring-stretch",
+				"childs-pose",
+			],
+		},
+		{
+			name: "Neural Reset & Posture",
+			nameEn: "Neural Reset",
+			color: "#a78bfa",
+			duration: 180,
+			exercises: ["wall-angel", "wall-posture"],
+		},
+	];
+}
+
+function buildPhasesStretch() {
+	return [
+		{
+			name: "Warm-Up & Activation",
+			nameEn: "Warm-Up",
+			color: "#ff6b6b",
+			duration: 300,
+			exercises: ["cat-cow", "glute-bridge", "dead-bug"],
+		},
+		{
+			name: "Strengthening (Circuit 1/3)",
+			nameEn: "Strength C1",
+			color: "#4ecdc4",
+			duration: 240,
+			exercises: [
+				"single-leg-bridge",
+				"clamshell",
+				"prone-y",
+				"chin-tuck",
+				"bird-dog",
+			],
+		},
+		{
+			name: "Deep Stretching",
+			nameEn: "Deep Stretch",
+			color: "#ffe66d",
+			duration: 1080,
+			exercises: [
+				"hip-flexor-stretch",
+				"hamstring-stretch",
+				"pec-stretch",
+				"upper-trap-stretch",
+				"downward-dog",
+				"couch-stretch",
+				"standing-hamstring-stretch",
+				"thread-the-needle",
 				"childs-pose",
 			],
 		},
