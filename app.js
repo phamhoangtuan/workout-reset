@@ -862,7 +862,6 @@ const SCHEDULE = {
 	},
 };
 
-
 function buildPhasesDBUpper() {
 	const circuit = [
 		"db-bent-over-row",
